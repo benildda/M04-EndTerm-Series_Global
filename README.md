@@ -33,4 +33,4 @@ Abrir la página desde un servidor local con conexión a internet.
 
 ## Herramientas de apoyo
 
-ChatGPT como apoyo en el aprendizaje, generación y revisión del código y documentación.
+IA como apoyo en el aprendizaje, revisión del código y documentación.
