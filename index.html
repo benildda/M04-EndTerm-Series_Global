@@ -3,111 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Consulta enfermedades y los datos publicados sobre su afectación.">
-  <title>Salud Global · Consulta de enfermedades</title>
+  <meta name="description" content="Catálogo de series de televisión con datos de TVmaze.">
+  <title>Series Global</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <header class="cabecera">
-    <div class="contenido-cabecera">
-      <a href="#inicio">Salud Global</a>
-      <nav class="navegacion-principal" aria-label="Menú principal">
-        <a class="activo" href="#explorar" aria-current="location">Enfermedades</a>
-        <a href="#fuentes">Fuentes</a>
-      </nav>
-      <button id="boton-tema" type="button" aria-pressed="false" aria-label="Cambiar entre modo claro y oscuro">
-        <span aria-hidden="true">◐</span>
-        <span>Modo oscuro</span>
-      </button>
-    </div>
+    <a class="marca" href="#inicio"><img src="assets/logo.svg" alt="Logotipo de Series Global" width="40" height="40"> Series Global</a>
+    <nav aria-label="Menú principal">
+      <a href="#inicio" class="activo" aria-current="location">Catálogo</a>
+      <a href="#fuentes">Fuente</a>
+    </nav>
+    <button id="boton-tema" type="button" aria-pressed="false">Modo oscuro</button>
   </header>
-
-  <main class="contenido-principal">
+  <main>
     <section id="inicio">
-      <h1>Consulta de enfermedades</h1>
-      <p>Selecciona una enfermedad o consulta las que afectan a más personas.</p>
-    </section>
-
-    <section id="explorar" aria-labelledby="titulo-consulta">
-      <h2 id="titulo-consulta">Enfermedades y personas afectadas</h2>
-      <div class="distribucion-consulta">
-        <form class="panel panel-filtros" id="formulario-filtros">
-          <h3>Filtros</h3>
-          <label for="selector-enfermedad">Enfermedad
-            <select id="selector-enfermedad" name="enfermedad" required>
-              <option value="" selected disabled>Seleccionar enfermedad</option>
-            </select>
-          </label>
-          <label for="selector-pais">País o ámbito
-            <select id="selector-pais" name="pais" required>
-              <option value="" selected disabled>Seleccionar ámbito</option>
-            </select>
-          </label>
-          <label for="selector-anio">Año
-            <select id="selector-anio" name="anio" required>
-              <option value="" selected disabled>Seleccionar año</option>
-            </select>
-          </label>
-          <button id="aplicar-filtros" type="submit">Aplicar filtros</button>
+      <h1>Catálogo de series</h1>
+      <p>Busca series de televisión por nombre, género e idioma. Los resultados se ordenan por valoración.</p>
+      <div class="distribucion">
+        <form id="formulario-filtros" class="panel">
+          <h2>Filtros</h2>
+          <label for="busqueda">Nombre</label>
+          <input id="busqueda" name="nombre" type="search" minlength="2" placeholder="Buscar serie">
+          <label for="selector-genero">Género</label>
+          <select id="selector-genero" name="genero" required>
+            <option value="Todos">Todos</option>
+          </select>
+          <label for="selector-idioma">Idioma</label>
+          <select id="selector-idioma" name="idioma" required>
+            <option value="Todos">Todos</option>
+          </select>
+          <button type="submit" id="aplicar-filtros" disabled>Aplicar filtros</button>
         </form>
-
-        <div class="panel panel-resultados">
-          <h3>Resultados</h3>
-          <p id="estado-consulta" role="status" aria-live="polite">Conexión de datos pendiente.</p>
-          <noscript><p>Activa JavaScript para consultar los datos.</p></noscript>
-          <div class="contenedor-tabla" role="region" aria-label="Tabla de resultados" tabindex="0">
+        <section class="panel" aria-labelledby="titulo-resultados">
+          <h2 id="titulo-resultados">Resultados</h2>
+          <p id="estado-consulta" role="status" aria-live="polite">Cargando series...</p>
+          <noscript><p>Activa JavaScript para consultar las series.</p></noscript>
+          <div class="contenedor-tabla" role="region" aria-label="Listado de series" tabindex="0">
             <table>
-              <caption>Personas afectadas, de mayor a menor</caption>
+              <caption>Series ordenadas por valoración</caption>
               <thead>
                 <tr>
-                  <th scope="col">Enfermedad</th>
-                  <th scope="col">Personas afectadas</th>
-                  <th scope="col">Año</th>
-                  <th scope="col">Ámbito</th>
+                  <th scope="col">Imagen</th>
+                  <th scope="col">Serie</th>
+                  <th scope="col">Género</th>
+                  <th scope="col">Idioma</th>
+                  <th scope="col">Estreno</th>
+                  <th scope="col">Valoración</th>
                 </tr>
               </thead>
-              <tbody id="cuerpo-resultados">
-                <tr><td colspan="4">Aquí aparecerán los datos de la fuente.</td></tr>
-              </tbody>
+              <tbody id="cuerpo-resultados"></tbody>
             </table>
           </div>
-        </div>
+        </section>
       </div>
     </section>
-
-    <section class="panel" id="ficha-enfermedad" aria-labelledby="titulo-enfermedad" hidden>
-      <h2 id="titulo-enfermedad">Ficha de la enfermedad</h2>
-      <p id="descripcion-enfermedad">Información por verificar.</p>
-      <dl>
-        <dt>Mortalidad</dt><dd id="mortalidad-enfermedad">Información por verificar.</dd>
-        <dt>Diferencias por sexo</dt><dd id="sexo-enfermedad">Información por verificar.</dd>
-        <dt>Edades de afectación</dt><dd id="edades-enfermedad">Información por verificar.</dd>
-        <dt>Distribución por países</dt><dd id="paises-enfermedad">Información por verificar.</dd>
-        <dt>Curación y tratamiento</dt><dd id="tratamiento-enfermedad">Información por verificar.</dd>
-      </dl>
-      <a id="fuente-enfermedad" href="https://www.who.int/health-topics">Consultar la fuente de la OMS</a>
-    </section>
-
-    <details class="panel" id="explicacion-datos">
-      <summary>Cómo interpretar los datos</summary>
-      <p>Cada cifra debe indicar su medida, territorio, año y fuente.</p>
-      <p>Personas afectadas, casos nuevos y fallecimientos son medidas diferentes.</p>
-      <p>«Sin datos» indica que falta información para la selección realizada.</p>
-    </details>
-
-    <section id="fuentes" aria-labelledby="titulo-fuentes">
-      <h2 id="titulo-fuentes">Fuentes de datos</h2>
-      <ul>
-        <li><a href="https://xmart-api-public.who.int/DATA_/">Catálogo de indicadores de la OMS</a></li>
-        <li><a href="https://data.worldbank.org/indicator">Indicadores del Banco Mundial</a></li>
-      </ul>
+    <section id="fuentes" class="panel">
+      <h2>Fuente de datos</h2>
+      <button id="boton-info" type="button" aria-expanded="false" aria-controls="informacion">Mostrar información</button>
+      <div id="informacion" hidden>
+        <p>El catálogo muestra la primera página de la API de <a href="https://www.tvmaze.com/">TVmaze</a>, con hasta 250 series. Las valoraciones proceden de esta fuente y se expresan sobre 10.</p>
+        <p><a href="https://www.tvmaze.com/api">Documentación de la API</a> · Datos bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>.</p>
+      </div>
     </section>
   </main>
-
-  <footer class="pie-pagina">
-    <p>Salud Global · Proyecto de M04</p>
-    <a href="#inicio">Volver al inicio</a>
-  </footer>
+  <footer>Series Global · M04 · Datos de <a href="https://www.tvmaze.com/">TVmaze</a></footer>
 </body>
 </html>

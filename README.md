@@ -1,70 +1,36 @@
-# Salud Global
+# Series Global
 
-## Descripción del proyecto
+Aplicación web para el EndTerm de M04. Permite consultar un catálogo de series y filtrar los resultados por nombre, género e idioma.
 
-Salud Global es una aplicación web desarrollada para la asignatura M04 - Lenguajes de marcas y sistemas de gestión de información.
+## Planificación
 
-Su objetivo es permitir a los usuarios consultar información sobre enfermedades a nivel mundial y conocer su afectación en diferentes países y grupos de población.
+Diseño de la estructura HTML, estilos CSS, conexión a la API, filtros y publicación.
 
-## Objetivos
+## Tecnologías
 
-- Consultar información sobre diferentes enfermedades.
-- Buscar y filtrar enfermedades.
-- Mostrar estadísticas y datos procedentes de una API pública.
-- Presentar información de forma clara y accesible.
-- Adaptar la página a dispositivos móviles y ordenadores.
+HTML, CSS, JavaScript Vanilla, Git y GitHub.
 
-## Tecnologías utilizadas
+## Funcionamiento
 
-- **HTML5:** estructura y contenido de la página.
-- **CSS3:** diseño y adaptación a diferentes pantallas mediante Grid y Flexbox.
-- **JavaScript Vanilla:** interacción con el usuario y consulta de datos.
-- **Git y GitHub:** control de versiones.
-- **Vercel:** publicación de la aplicación web.
-
-## Estructura del proyecto
-
-- `index.html`: página principal.
-- `css/styles.css`: hoja de estilos.
-- `js/main.js`: funcionalidades JavaScript.
-- `README.md`: documentación del proyecto.
-- Carpeta de recursos: imágenes y otros elementos gráficos.
-
-## Funcionalidades previstas
-
-- Consulta de enfermedades.
-- Filtros por enfermedad, país y año.
-- Clasificación por número de personas afectadas, cuando existan datos comparables.
-- Visualización de resultados en una tabla.
-- Información detallada de las enfermedades.
-- Cambio entre modo claro y oscuro.
+Al abrir la página se consulta la API de TVmaze mediante `fetch`. Se muestra la primera página del catálogo, con hasta 250 series ordenadas por valoración. Los filtros se aplican sobre los datos recibidos. La web permite cambiar el tema y mostrar u ocultar información sobre la fuente.
 
 ## Fuente de datos
 
-Está prevista la utilización de una API pública de información sanitaria.
+- API: https://api.tvmaze.com/shows
+- TVmaze: https://www.tvmaze.com/
+- Licencia de los datos: CC BY-SA.
 
-La fuente y los indicadores definitivos están pendientes de validación.
+## Estructura
 
-## Estado del proyecto
-
-Proyecto en desarrollo. Se ha iniciado la estructura HTML y CSS. Las funcionalidades JavaScript y la conexión con la API están pendientes de completar.
+- `index.html`: contenido de la página.
+- `css/styles.css`: estilos y diseño adaptable.
+- `js/main.js`: consulta, filtros e interacción.
+- `assets/`: logo y favicon.
 
 ## Ejecución
 
-La aplicación está desarrollada con HTML, CSS y JavaScript nativos, sin frameworks externos.
+Abrir la página desde un servidor local con conexión a internet.
 
-Una vez implementadas las funcionalidades, podrá utilizarse desde un navegador web.
+## Herramientas de apoyo
 
-## Publicación
-
-- **GitHub:** pendiente de añadir la URL del repositorio.
-- **Vercel:** pendiente...
-
-## Evidencias
-
-Se incorporarán capturas del funcionamiento de la aplicación y de sus principales funcionalidades durante el desarrollo.
-
-
-## Autoría
-
-Proyecto académico realizado para el EndTerm de M04
+ChatGPT como apoyo en el aprendizaje, generación y revisión del código y documentación.
