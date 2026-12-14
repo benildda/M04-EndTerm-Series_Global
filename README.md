@@ -42,7 +42,7 @@ Flexbox y media queries.
 
 ### Video Demostrativo
 
-![Video](https://drive.google.com/file/d/181tIbvpJTpo0LgU5vOudX0SFh7CXapXW/view?usp=drive_link)
+[Ver video demostrativo](https://drive.google.com/file/d/181tIbvpJTpo0LgU5vOudX0SFh7CXapXW/view?usp=drive_link)
 
 ## Funcionamiento
 
