@@ -1,18 +1,58 @@
 # Series Global
 
-Aplicación web para el EndTerm de M04. Permite consultar un catálogo de series y filtrar los resultados por nombre, género e idioma.
+Aplicación web para el EndTerm de M04 - Lenguajes de marcas y sistemas de gestión de información.
 
 ## Planificación
 
-Diseño de la estructura HTML, estilos CSS, conexión a la API, filtros y publicación.
+| Requisito | Descripción |
+|---|---|
+| Temática | Catálogo de series de televisión. |
+| Objetivo | Consultar, buscar y filtrar series por nombre, género e idioma. |
+| Target | Aficionados a las series de televisión. |
+| Alcance | Mundial. |
+| Nombre | Series Global. |
+| Logo | assets/logo.svg |
+| Paleta de colores | Azul #285580, blanco #FFFFFF, gris #F2F4F7 y azul oscuro #202B3D. |
+| API externa | https://api.tvmaze.com/shows |
+| Tipografía principal | Arial, sans-serif. |
+| Tipografía secundaria | Arial, sans-serif. |
+| GitHub | https://github.com/benildda/M04-EndTerm-Series_Global |
+| Vercel | https://m04-endterm-series-global.vercel.app/ |
 
 ## Tecnologías
 
-HTML, CSS, JavaScript Vanilla, Git y GitHub.
+- HTML5
+- CSS3
+- JavaScript Vanilla
+- Git y GitHub
+- Vercel
+
+## Diseño
+
+La web se adapta a diferentes tamaños de pantalla mediante CSS Grid,
+Flexbox y media queries.
+
+### Diseño móvil
+
+![Boceto móvil](assets/boceto-mobile.png)
+
+### Diseño escritorio
+
+![Boceto escritorio](assets/boceto-escritorio.png)
 
 ## Funcionamiento
 
-Al abrir la página se consulta la API de TVmaze mediante `fetch`. Se muestra la primera página del catálogo, con hasta 250 series ordenadas por valoración. Los filtros se aplican sobre los datos recibidos. La web permite cambiar el tema y mostrar u ocultar información sobre la fuente.
+Al abrir la página se realiza una consulta a la API de TVmaze
+mediante fetch, async/await y try/catch.
+
+La aplicación permite:
+
+- Consultar un catálogo de hasta 250 series.
+- Buscar series por nombre.
+- Filtrar por género e idioma.
+- Mostrar los resultados ordenados por valoración.
+- Cambiar entre modo claro y oscuro.
+- Mostrar y ocultar la información de la fuente de datos.
 
 ## Fuente de datos
 
@@ -22,15 +62,23 @@ Al abrir la página se consulta la API de TVmaze mediante `fetch`. Se muestra la
 
 ## Estructura
 
-- `index.html`: contenido de la página.
-- `css/styles.css`: estilos y diseño adaptable.
-- `js/main.js`: consulta, filtros e interacción.
-- `assets/`: logo y favicon.
+- index.html: contenido de la página.
+- css/styles.css: estilos y diseño responsive.
+- js/main.js: consulta de datos, filtros e interacción.
+- assets/: logo, favicon y bocetos.
 
 ## Ejecución
 
-Abrir la página desde un servidor local con conexión a internet.
+La aplicación se puede consultar desde Vercel:
 
-## Herramientas de apoyo
+https://m04-endterm-series-global.vercel.app/
 
-IA como apoyo en el aprendizaje, revisión del código y documentación.
+## Declaración transparente de IA
+
+He utilizado ChatGPT como apoyo para comprender conceptos,
+seleccionar la API, generar y revisar código, corregir errores
+y preparar la documentación y los bocetos.
+
+## Autoría
+
+Montserrat Villanueva Gallardo
