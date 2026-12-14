@@ -40,6 +40,10 @@ Flexbox y media queries.
 
 ![Boceto escritorio](assets/boceto-escritorio.png)
 
+### Video Demostrativo
+
+![Video](https://drive.google.com/file/d/181tIbvpJTpo0LgU5vOudX0SFh7CXapXW/view?usp=drive_link)
+
 ## Funcionamiento
 
 Al abrir la página se realiza una consulta a la API de TVmaze
